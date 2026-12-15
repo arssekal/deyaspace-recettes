@@ -5,27 +5,37 @@ function RecipeDetails({ recipe, onClose }) {
 
   return (
     <section className="recipe-details">
-      <button onClick={onClose}>Back to recipes</button>
+      <button className="back-button" onClick={onClose}>
+        ← Retour aux recettes
+      </button>
 
-      <h2>{recipe.titre}</h2>
+      <div className="details-header">
+        <span className="recipe-category">{recipe.categorie}</span>
+        <h2>{recipe.titre}</h2>
 
-      <p>Category: {recipe.categorie}</p>
-      <p>Preparation time: {recipe.temps_minutes} minutes</p>
-      <p>Servings: {recipe.portions}</p>
+        <div className="recipe-meta">
+          <span>◷ {recipe.temps_minutes} min</span>
+          <span>♧ {recipe.portions} personnes</span>
+        </div>
+      </div>
 
-      <h3>Ingredients</h3>
-      <ul>
-        {recipe.ingredients.map((ingredient, index) => (
-          <li key={index}>{ingredient}</li>
-        ))}
-      </ul>
+      <div className="details-section">
+        <h3>Ingrédients</h3>
+        <ul>
+          {recipe.ingredients.map((ingredient, index) => (
+            <li key={index}>{ingredient}</li>
+          ))}
+        </ul>
+      </div>
 
-      <h3>Preparation steps</h3>
-      <ol>
-        {recipe.etapes.map((etape, index) => (
-          <li key={index}>{etape}</li>
-        ))}
-      </ol>
+      <div className="details-section">
+        <h3>Préparation</h3>
+        <ol>
+          {recipe.etapes.map((etape, index) => (
+            <li key={index}>{etape}</li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
