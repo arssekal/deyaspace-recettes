@@ -2,9 +2,15 @@ import { useState } from "react";
 import recettes from "../data/recettes.json";
 import RecipeList from "../components/recipes/RecipeList";
 import RecipeDetails from "../components/recipes/RecipeDetails";
+import RecipeSearch from "../components/recipes/RecipeSearch";
 
 function RecipesPage() {
   const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredRecipes = recettes.filter((recipe) =>
+    recipe.titre.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
 
   return (
     <main>
@@ -16,7 +22,11 @@ function RecipesPage() {
           onClose={() => setSelectedRecipe(null)}
         />
       ) : (
-        <RecipeList recipes={recettes} onSelect={setSelectedRecipe} />
+        <>
+          <RecipeSearch searchTerm={searchTerm} onSearch={setSearchTerm} />
+
+          <RecipeList recipes={filteredRecipes} onSelect={setSelectedRecipe} />
+        </>
       )}
     </main>
   );
