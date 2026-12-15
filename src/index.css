@@ -34,3 +34,32 @@ h1 {
   margin-top: 0;
   color: #2563eb;
 }
+
+.recipe-card button,
+.recipe-details button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.recipe-card button:hover,
+.recipe-details button:hover {
+  background-color: #1d4ed8;
+}
+
+.recipe-details {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.recipe-details li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
