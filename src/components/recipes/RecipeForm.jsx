@@ -93,101 +93,104 @@ function RecipeForm({ onCreated, onCancel }) {
   };
 
   return (
-    <form className="recipe-form" onSubmit={handleSubmit} noValidate>
-      <h2>Ajouter une recette</h2>
+    <section className="recipe-details">
+      <button
+        type="button"
+        className="back-button"
+        onClick={onCancel}
+        disabled={submitting}
+      >
+        ← Retour aux recettes
+      </button>
 
-      <div className="form-field">
-        <label>Titre</label>
-        <input
-          type="text"
-          value={form.titre}
-          onChange={handleChange("titre")}
-          placeholder="Ex : Tarte aux pommes"
-        />
-        {errors.titre && <span className="form-error">{errors.titre}</span>}
+      <div className="details-header">
+        <h2>Ajouter une recette</h2>
       </div>
 
-      <div className="form-field">
-        <label>Catégorie</label>
-        <select value={form.categorie} onChange={handleChange("categorie")}>
-          <option value="Entrée">Entrée</option>
-          <option value="Plat">Plat</option>
-          <option value="Dessert">Dessert</option>
-        </select>
-      </div>
-
-      <div className="form-row">
+      <form className="recipe-form-inner" onSubmit={handleSubmit} noValidate>
         <div className="form-field">
-          <label>Temps (minutes)</label>
+          <label>Titre</label>
           <input
-            type="number"
-            min="1"
-            value={form.temps_minutes}
-            onChange={handleChange("temps_minutes")}
-            placeholder="30"
+            type="text"
+            value={form.titre}
+            onChange={handleChange("titre")}
+            placeholder="Ex : Tarte aux pommes"
           />
-          {errors.temps_minutes && (
-            <span className="form-error">{errors.temps_minutes}</span>
+          {errors.titre && <span className="form-error">{errors.titre}</span>}
+        </div>
+
+        <div className="form-field">
+          <label>Catégorie</label>
+          <select value={form.categorie} onChange={handleChange("categorie")}>
+            <option value="Entrée">Entrée</option>
+            <option value="Plat">Plat</option>
+            <option value="Dessert">Dessert</option>
+          </select>
+        </div>
+
+        <div className="form-row">
+          <div className="form-field">
+            <label>Temps (minutes)</label>
+            <input
+              type="number"
+              min="1"
+              value={form.temps_minutes}
+              onChange={handleChange("temps_minutes")}
+              placeholder="30"
+            />
+            {errors.temps_minutes && (
+              <span className="form-error">{errors.temps_minutes}</span>
+            )}
+          </div>
+
+          <div className="form-field">
+            <label>Portions</label>
+            <input
+              type="number"
+              min="1"
+              value={form.portions}
+              onChange={handleChange("portions")}
+              placeholder="4"
+            />
+            {errors.portions && (
+              <span className="form-error">{errors.portions}</span>
+            )}
+          </div>
+        </div>
+
+        <div className="form-field">
+          <label>Ingrédients (un par ligne)</label>
+          <textarea
+            rows={4}
+            value={form.ingredients}
+            onChange={handleChange("ingredients")}
+            placeholder={"250 g de farine\n3 œufs\n50 cl de lait"}
+          />
+          {errors.ingredients && (
+            <span className="form-error">{errors.ingredients}</span>
           )}
         </div>
 
         <div className="form-field">
-          <label>Portions</label>
-          <input
-            type="number"
-            min="1"
-            value={form.portions}
-            onChange={handleChange("portions")}
-            placeholder="4"
+          <label>Étapes (une par ligne)</label>
+          <textarea
+            rows={4}
+            value={form.etapes}
+            onChange={handleChange("etapes")}
+            placeholder={"Mélanger la farine et les œufs.\nAjouter le lait."}
           />
-          {errors.portions && (
-            <span className="form-error">{errors.portions}</span>
-          )}
+          {errors.etapes && <span className="form-error">{errors.etapes}</span>}
         </div>
-      </div>
 
-      <div className="form-field">
-        <label>Ingrédients (un par ligne)</label>
-        <textarea
-          rows={4}
-          value={form.ingredients}
-          onChange={handleChange("ingredients")}
-          placeholder={"250 g de farine\n3 œufs\n50 cl de lait"}
-        />
-        {errors.ingredients && (
-          <span className="form-error">{errors.ingredients}</span>
-        )}
-      </div>
+        {serverError && <p className="form-error">{serverError}</p>}
 
-      <div className="form-field">
-        <label>Étapes (une par ligne)</label>
-        <textarea
-          rows={4}
-          value={form.etapes}
-          onChange={handleChange("etapes")}
-          placeholder={"Mélanger la farine et les œufs.\nAjouter le lait."}
-        />
-        {errors.etapes && <span className="form-error">{errors.etapes}</span>}
-      </div>
-
-      {serverError && <p className="form-error">{serverError}</p>}
-
-      <div className="form-actions">
-        <button type="submit" className="form-submit" disabled={submitting}>
-          {submitting ? "Enregistrement..." : "Ajouter la recette"}
-        </button>
-        {onCancel && (
-          <button
-            type="button"
-            className="form-cancel"
-            onClick={onCancel}
-            disabled={submitting}
-          >
-            Annuler
+        <div className="form-actions">
+          <button type="submit" className="form-submit" disabled={submitting}>
+            {submitting ? "Enregistrement..." : "Ajouter la recette"}
           </button>
-        )}
-      </div>
-    </form>
+        </div>
+      </form>
+    </section>
   );
 }
 

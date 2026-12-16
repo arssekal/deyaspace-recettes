@@ -416,3 +416,126 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Category filter */
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 24px;
+}
+
+.category-chip {
+  padding: 7px 16px;
+  border: 1px solid #e2e5df;
+  background: #ffffff;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-chip:hover {
+  border-color: #147d70;
+  color: #147d70;
+}
+
+.category-chip.active {
+  background: #147d70;
+  color: #ffffff;
+  border-color: #147d70;
+}
+
+/* Recipe form inside details-like container */
+
+.recipe-form-inner {
+  margin-top: 8px;
+}
+
+.recipe-form-inner .form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.recipe-form-inner .form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #252525;
+  margin-bottom: 6px;
+}
+
+.recipe-form-inner .form-field input,
+.recipe-form-inner .form-field select,
+.recipe-form-inner .form-field textarea {
+  padding: 11px 13px;
+  border: 1px solid #e2e5df;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #252525;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.recipe-form-inner .form-field input:focus,
+.recipe-form-inner .form-field select:focus,
+.recipe-form-inner .form-field textarea:focus {
+  border-color: #147d70;
+}
+
+.recipe-form-inner .form-field textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+}
+
+.recipe-form-inner .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.recipe-form-inner .form-error {
+  color: #c0392b;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.recipe-form-inner .form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.recipe-form-inner .form-submit {
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: #147d70;
+  color: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.recipe-form-inner .form-submit:hover:not(:disabled) {
+  background: #10665c;
+}
+
+.recipe-form-inner .form-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 550px) {
+  .recipe-form-inner .form-row {
+    grid-template-columns: 1fr;
+  }
+}

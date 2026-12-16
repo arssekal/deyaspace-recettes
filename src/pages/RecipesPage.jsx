@@ -4,10 +4,12 @@ import RecipeList from "../components/recipes/RecipeList";
 import RecipeDetails from "../components/recipes/RecipeDetails";
 import RecipeSearch from "../components/recipes/RecipeSearch";
 import RecipeForm from "../components/recipes/RecipeForm";
+import CategoryFilter from "../components/recipes/CategoryFilter";
 
 function RecipesPage() {
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [activeCategory, setActiveCategory] = useState("Toutes");
   const [recettes, setRecettes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -41,14 +43,19 @@ function RecipesPage() {
     };
   }, [reloadKey]);
 
-  const filteredRecipes = recettes.filter((recipe) =>
-    recipe.titre.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
+  const filteredRecipes = recettes.filter((recipe) => {
+    const matchesSearch = recipe.titre
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+    const matchesCategory =
+      activeCategory === "Toutes" || recipe.categorie === activeCategory;
+    return matchesSearch && matchesCategory;
+  });
 
   const handleCreated = () => {
     setShowForm(false);
     setLoading(true);
-    setReloadKey((k) => k + 1); // déclenche un nouveau fetch
+    setReloadKey((k) => k + 1);
   };
 
   if (loading) {
@@ -88,6 +95,11 @@ function RecipesPage() {
       ) : (
         <>
           <RecipeSearch searchTerm={searchTerm} onSearch={setSearchTerm} />
+
+          <CategoryFilter
+            activeCategory={activeCategory}
+            onChange={setActiveCategory}
+          />
 
           <div className="add-recipe-wrapper">
             <button
