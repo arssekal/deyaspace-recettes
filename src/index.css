@@ -274,3 +274,145 @@ h1 {
     font-size: 23px;
   }
 }
+
+/* Recipe form */
+
+.recipe-form {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 32px;
+  border: 1px solid #eaece8;
+  border-radius: 12px;
+}
+
+.recipe-form h2 {
+  margin: 0 0 24px;
+  font-size: 22px;
+  color: #252525;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #252525;
+  margin-bottom: 6px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 11px 13px;
+  border: 1px solid #e2e5df;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #252525;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #147d70;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-error {
+  color: #c0392b;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form-submit,
+.form-cancel {
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease;
+}
+
+.form-submit {
+  background: #147d70;
+  color: #ffffff;
+}
+
+.form-submit:hover:not(:disabled) {
+  background: #10665c;
+}
+
+.form-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-cancel {
+  background: #f1f4f1;
+  color: #147d70;
+}
+
+.form-cancel:hover:not(:disabled) {
+  background: #e8f3ef;
+}
+
+.add-recipe-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 24px;
+  padding: 11px 18px;
+  background: #147d70;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add-recipe-button:hover {
+  background: #10665c;
+}
+
+.add-recipe-wrapper {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 550px) {
+  .recipe-form {
+    padding: 22px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

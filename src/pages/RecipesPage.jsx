@@ -3,6 +3,7 @@ import { supabase } from "../lib/supabaseClient";
 import RecipeList from "../components/recipes/RecipeList";
 import RecipeDetails from "../components/recipes/RecipeDetails";
 import RecipeSearch from "../components/recipes/RecipeSearch";
+import RecipeForm from "../components/recipes/RecipeForm";
 
 function RecipesPage() {
   const [selectedRecipe, setSelectedRecipe] = useState(null);
@@ -10,30 +11,45 @@ function RecipesPage() {
   const [recettes, setRecettes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showForm, setShowForm] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
+
     async function fetchRecipes() {
       const { data, error } = await supabase
         .from("recettes")
         .select("*")
         .order("id", { ascending: true });
 
+      if (cancelled) return;
+
       if (error) {
-        console.error("Erreur lors de la récupération des recettes :", error);
         setError(error.message);
       } else {
-        console.log("Recettes récupérées :", data);
         setRecettes(data);
+        setError(null);
       }
       setLoading(false);
     }
 
     fetchRecipes();
-  }, []);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
 
   const filteredRecipes = recettes.filter((recipe) =>
     recipe.titre.toLowerCase().includes(searchTerm.toLowerCase()),
   );
+
+  const handleCreated = () => {
+    setShowForm(false);
+    setLoading(true);
+    setReloadKey((k) => k + 1); // déclenche un nouveau fetch
+  };
 
   if (loading) {
     return (
@@ -64,9 +80,23 @@ function RecipesPage() {
           recipe={selectedRecipe}
           onClose={() => setSelectedRecipe(null)}
         />
+      ) : showForm ? (
+        <RecipeForm
+          onCreated={handleCreated}
+          onCancel={() => setShowForm(false)}
+        />
       ) : (
         <>
           <RecipeSearch searchTerm={searchTerm} onSearch={setSearchTerm} />
+
+          <div className="add-recipe-wrapper">
+            <button
+              className="add-recipe-button"
+              onClick={() => setShowForm(true)}
+            >
+              ＋ Ajouter une recette
+            </button>
+          </div>
 
           <RecipeList recipes={filteredRecipes} onSelect={setSelectedRecipe} />
         </>
