@@ -1,16 +1,25 @@
-# React + Vite
+# DeyaSPACE – Mon carnet de recettes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Installation
 
-Currently, two official plugins are available:
+npm install
+cp .env.example .env # renseigner VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY
+npm run dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fonctionnalités réalisées
 
-## React Compiler
+- [x] Affichage des recettes depuis Supabase
+- [x] Détails (ingrédients + étapes)
+- [x] Recherche par titre
+- [x] Formulaire de création avec validation
+- [x] Design éditorial culinaire (Option A)
+- [ ] Bonus : filtres catégorie, calculateur portions, déploiement
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Difficultés rencontrées
 
-## Expanding the ESLint configuration
+- Configuration RLS Supabase (policies anon)
+- Gestion des JSONB pour ingredients/etapes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Outils IA utilisés
+
+ChatGPT (OpenAI) — aide à la conception du design, au code React et à la configuration Supabase. Tout le code a été compris, testé et adapté.
