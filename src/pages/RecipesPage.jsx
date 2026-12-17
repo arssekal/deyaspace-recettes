@@ -19,22 +19,18 @@ function RecipesPage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [user, setUser] = useState(null);
 
-  // Suivre l'état d'authentification
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
     });
-
     const { data: listener } = supabase.auth.onAuthStateChange(
       (_event, session) => {
         setUser(session?.user ?? null);
       },
     );
-
     return () => listener.subscription.unsubscribe();
   }, []);
 
-  // Charger les recettes
   useEffect(() => {
     let cancelled = false;
     async function fetchRecipes() {
@@ -98,37 +94,32 @@ function RecipesPage() {
 
   return (
     <main>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-          flexWrap: "wrap",
-          gap: 12,
-        }}
-      >
-        <h1 style={{ margin: 0 }}>Mon carnet de recettes</h1>
-        {user ? (
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <span style={{ fontSize: 13, color: "#777" }}>{user.email}</span>
+      <div className="page-header">
+        <h1>Mon carnet de recettes</h1>
+        <div className="auth-controls">
+          {user ? (
+            <>
+              <span className="auth-email" title={user.email}>
+                {user.email}
+              </span>
+              <button
+                className="back-button"
+                style={{ margin: 0 }}
+                onClick={handleLogout}
+              >
+                Déconnexion
+              </button>
+            </>
+          ) : (
             <button
               className="back-button"
               style={{ margin: 0 }}
-              onClick={handleLogout}
+              onClick={() => setShowAuth(true)}
             >
-              Déconnexion
+              Connexion
             </button>
-          </div>
-        ) : (
-          <button
-            className="back-button"
-            style={{ margin: 0 }}
-            onClick={() => setShowAuth(true)}
-          >
-            Connexion
-          </button>
-        )}
+          )}
+        </div>
       </div>
 
       {selectedRecipe ? (
