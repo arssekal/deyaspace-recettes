@@ -30,7 +30,7 @@ h1 {
   color: #252525;
 }
 
-/* Header bar (titre + auth) */
+/* Header bar */
 
 .page-header {
   display: flex;
@@ -38,13 +38,16 @@ h1 {
   align-items: center;
   margin-bottom: 32px;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
 
 .page-header h1 {
   margin: 0;
   text-align: left;
+  font-size: 32px;
 }
+
+/* Auth controls */
 
 .auth-controls {
   display: flex;
@@ -52,13 +55,72 @@ h1 {
   gap: 12px;
 }
 
-.auth-email {
+.auth-btn {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-family: inherit;
   font-size: 13px;
-  color: #777770;
-  max-width: 200px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #147d70;
+  background: #ffffff;
+  color: #147d70;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.auth-btn:hover {
+  background: #e8f3ef;
+}
+
+.auth-btn-primary {
+  background: #147d70;
+  color: #ffffff;
+}
+
+.auth-btn-primary:hover {
+  background: #10665c;
+}
+
+/* User badge */
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 6px;
+  background: #ffffff;
+  border: 1px solid #eaece8;
+  border-radius: 999px;
+}
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #147d70;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.user-email {
+  font-size: 13px;
+  color: #555;
+  max-width: 180px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.user-badge .auth-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 999px;
 }
 
 /* Recipe list */
@@ -510,6 +572,7 @@ h1 {
   .page-header {
     flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
     margin-bottom: 24px;
   }
 
@@ -519,11 +582,16 @@ h1 {
 
   .auth-controls {
     width: 100%;
+  }
+
+  .user-badge {
+    width: 100%;
     justify-content: space-between;
   }
 
-  .auth-email {
-    max-width: 160px;
+  .user-email {
+    max-width: none;
+    flex: 1;
   }
 
   .recipe-list {

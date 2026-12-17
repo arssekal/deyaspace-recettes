@@ -96,24 +96,23 @@ function RecipesPage() {
     <main>
       <div className="page-header">
         <h1>Mon carnet de recettes</h1>
+
         <div className="auth-controls">
           {user ? (
-            <>
-              <span className="auth-email" title={user.email}>
+            <div className="user-badge">
+              <span className="user-avatar">
+                {user.email?.[0]?.toUpperCase() ?? "?"}
+              </span>
+              <span className="user-email" title={user.email}>
                 {user.email}
               </span>
-              <button
-                className="back-button"
-                style={{ margin: 0 }}
-                onClick={handleLogout}
-              >
+              <button className="auth-btn" onClick={handleLogout}>
                 Déconnexion
               </button>
-            </>
+            </div>
           ) : (
             <button
-              className="back-button"
-              style={{ margin: 0 }}
+              className="auth-btn auth-btn-primary"
               onClick={() => setShowAuth(true)}
             >
               Connexion
