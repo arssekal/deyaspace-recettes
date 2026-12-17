@@ -1,25 +1,14 @@
 # DeyaSPACE – Mon carnet de recettes
 
-## Installation
+Application React + Vite connectée à Supabase pour consulter, rechercher et créer des recettes de cuisine.
 
+## Lancer le projet
+
+```bash
+git clone https://github.com/ton-user/deyaspace-recettes.git
+cd deyaspace-recettes
 npm install
-cp .env.example .env # renseigner VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY
+cp .env.example .env
+# Renseigner VITE_SUPABASE_URL et VITE_SUPABASE_PUBLISHABLE_KEY dans .env
 npm run dev
-
-## Fonctionnalités réalisées
-
-- [x] Affichage des recettes depuis Supabase
-- [x] Détails (ingrédients + étapes)
-- [x] Recherche par titre
-- [x] Formulaire de création avec validation
-- [x] Design éditorial culinaire (Option A)
-- [ ] Bonus : filtres catégorie, calculateur portions, déploiement
-
-## Difficultés rencontrées
-
-- Configuration RLS Supabase (policies anon)
-- Gestion des JSONB pour ingredients/etapes
-
-## Outils IA utilisés
-
-ChatGPT (OpenAI) — aide à la conception du design, au code React et à la configuration Supabase. Tout le code a été compris, testé et adapté.
+```
